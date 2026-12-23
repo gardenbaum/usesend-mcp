@@ -21,8 +21,8 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "fastmcp>=3.4.2,<4",
-    "mcp>=1.27",
+    "fastmcp>=3.4.10,<4",
+    "mcp>=1.30,<2",
     "httpx>=0.28.1",
     "pydantic>=2",
     "pydantic-settings>=2",
@@ -38,7 +38,7 @@ Changelog = "https://github.com/gardenbaum/usesend-mcp/blob/main/CHANGELOG.md"
 usesend-mcp = "usesend_mcp.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.11.26,<0.12.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -73,7 +73,7 @@ convention = "google"
 "tests/**" = ["S101", "S104", "D100", "D101", "D103", "PLR2004"]
 # MCP tool functions take one kwarg per API field (for client-visible schemas) — a
 # structurally wide signature, not a design smell. Scoped to components/ only.
-"src/usesend_mcp/components/*.py" = ["PLR0913"]
+"src/usesend_mcp/components/*.py" = ["PLR0913", "PLR0917"]
 
 [tool.basedpyright]
 typeCheckingMode = "strict"
@@ -84,6 +84,7 @@ venv = ".venv"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 addopts = "--strict-markers --strict-config"
 testpaths = ["tests"]
 

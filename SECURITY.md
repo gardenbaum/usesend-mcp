@@ -38,8 +38,8 @@ the latest released version. Please always run the most recent release.
   git-ignored). Never commit real keys, and never paste a key into an issue,
   discussion, or log excerpt.
 - The server speaks **stdio only** — it opens no network listener and exposes no
-  port. `stdout` carries the MCP protocol; logs go to `stderr` and are scrubbed
-  of the API key.
+  port. `stdout` carries the MCP protocol; logs go to `stderr`, and the
+  server never logs the API key.
 - Outbound requests go only to the configured `USESEND_BASE_URL`
   (default `https://app.usesend.com`).
 
