@@ -78,13 +78,13 @@ makes such a decision, add an ADR using [`0000-template.md`](docs/adr/0000-templ
 
 ## Pull requests
 
-1. Fork the repo and create a topic branch off `main`.
+1. Fork the repo and create a topic branch off `dev`.
 2. Make your change, keeping commits focused.
 3. Ensure `just check` is green.
 4. Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org)
    style (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `build:`, `chore:`).
-5. Open the PR against `main` and fill in the template. Link any related issue.
-6. CI must pass and the branch must be up to date with `main` before merge.
+5. Open the PR against `dev` and fill in the template. Link any related issue.
+6. CI must pass before merge. `main` is the release branch and only receives `dev`.
 
 Maintainers merge via squash to keep a linear, readable history.
 

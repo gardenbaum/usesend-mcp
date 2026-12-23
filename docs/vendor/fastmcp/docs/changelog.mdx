@@ -5,6 +5,277 @@ rss: true
 tag: NEW
 ---
 
+<Update label="v3.4.16" description="2026-12-15">
+
+**[v3.4.16: Sweet Sixteen](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.16)**
+
+This release ships security fixes. **OpenAPI tools now reject path parameter values that contain slashes**, as they already rejected dot segments; APIs that need slashes in path values, such as GitLab project paths, pass `allow_path_slashes=True` to `from_openapi`, `from_fastapi` or `OpenAPIProvider`. The `fastmcp dev apps` host keeps the app frame on the app's page. Thanks to our 3 contributors, including 2 first-time contributors.
+
+### Enhancements ✨
+* [3.x] openapi: reject slashes in path parameter values by [@zzstoatzz](https://github.com/zzstoatzz) and [@ToAntifragile](https://github.com/ToAntifragile) in [#7373](https://github.com/PrefectHQ/fastmcp/pull/7373)
+* [3.x] apps dev: keep the app frame on its own page by [@zzstoatzz](https://github.com/zzstoatzz) and [@yjhannis](https://github.com/yjhannis) in [#7374](https://github.com/PrefectHQ/fastmcp/pull/7374)
+
+## New Contributors
+* @ToAntifragile made their first contribution in [#7373](https://github.com/PrefectHQ/fastmcp/pull/7373)
+* @yjhannis made their first contribution in [#7374](https://github.com/PrefectHQ/fastmcp/pull/7374)
+
+**Full Changelog**: [v3.4.15...v3.4.16](https://github.com/PrefectHQ/fastmcp/compare/v3.4.15...v3.4.16)
+
+</Update>
+
+<Update label="v3.4.12" description="2026-12-02">
+
+**[v3.4.12: Old Faithful](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.12)**
+
+This release backports three fixes to the 3.x line. Tool names and descriptions are now quoted safely in generated SKILL.md files, provider `required_scopes` are kept when you pass a custom token verifier, and `OAuth` clients with a pre-registered `client_id` can pass `issuer` so their credentials are only sent to that authorization server; set `issuer` to get this protection, since upgrading alone does not turn it on. All 3.x users are encouraged to upgrade. Thanks to our 1 contributor, with no first-time contributors in this release.
+
+### Fixes 🐞
+* [3.x] Backport generate-cli quoting, provider required_scopes, and OAuth issuer binding by [@zzstoatzz](https://github.com/zzstoatzz) in [#6949](https://github.com/PrefectHQ/fastmcp/pull/6949)
+
+### Other Changes 🦾
+* [3.x] Gate PyPI publishing behind environments and drop manual dispatch by [@zzstoatzz](https://github.com/zzstoatzz) in [#6598](https://github.com/PrefectHQ/fastmcp/pull/6598)
+
+**Full Changelog**: [v3.4.11...v3.4.12](https://github.com/PrefectHQ/fastmcp/compare/v3.4.11...v3.4.12)
+
+</Update>
+
+<Update label="v3.4.11" description="2026-10-20">
+
+**[v3.4.11: Trust Issues](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.11)**
+
+This release requires certifi 2026.10.19 or later for FastMCP's HTTP stack and certifi-backed integrations following the eMudhra CA compromise. Follow the [security notice](https://github.com/PrefectHQ/fastmcp/blob/main/SECURITY.md#certificate-authority-incident-october-2026) to update custom, system, and installer trust stores too; upgrading FastMCP alone is insufficient. Thanks to our 1 contributor, with no first-time contributors in this release.
+
+### Security 🔒
+* Require certifi 2026.10.19 or later and document deployment and installer trust-store updates by [@zzstoatzz](https://github.com/zzstoatzz) in [#5946](https://github.com/PrefectHQ/fastmcp/pull/5946).
+
+**Full Changelog**: [v3.4.10...v3.4.11](https://github.com/PrefectHQ/fastmcp/compare/v3.4.10...v3.4.11)
+
+</Update>
+
+<Update label="v3.4.10" description="2026-10-20">
+
+**[v3.4.10: Back in Check](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.10)**
+
+This release backports component authorization checks after transforms and prevents denied concrete resources from being served by matching templates. All 3.x users are encouraged to upgrade. Thanks to our 2 contributors, including 1 first-time contributor.
+
+### Security 🔒
+* Backport authorization of transformed components and prevent denied-resource template fallback by [@zzstoatzz](https://github.com/zzstoatzz) and [@rishid](https://github.com/rishid) in [#5934](https://github.com/PrefectHQ/fastmcp/pull/5934)
+
+## New Contributors
+* @rishid made their first contribution in [#5934](https://github.com/PrefectHQ/fastmcp/pull/5934)
+
+**Full Changelog**: [v3.4.9...v3.4.10](https://github.com/PrefectHQ/fastmcp/compare/v3.4.9...v3.4.10)
+
+</Update>
+
+<Update label="v3.4.9" description="2026-10-16">
+
+**[v3.4.9: Contain Yourself](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.9)**
+
+This release backports security fixes from 4.1: OpenAPI path parameters reject `.` and `..` segments, a skill's `SKILL.md` must stay inside its skill folder, regex tool search is bounded in time and pattern length, and JWT verifiers share JWKS refreshes instead of fetching on every unknown key ID. All 3.x users are encouraged to upgrade. Thanks to our 6 contributors, including 3 first-time contributors.
+
+### Security 🔒
+* [3.x] Backport OpenAPI dot-segment and skill containment fixes by [@zzstoatzz](https://github.com/zzstoatzz), [@GEONWOOHAN](https://github.com/GEONWOOHAN), and [@avrlab233](https://github.com/avrlab233) in [#5765](https://github.com/PrefectHQ/fastmcp/pull/5765)
+* [3.x] Bound regex tool search with Pydantic's regex engine and a time budget by [@zzstoatzz](https://github.com/zzstoatzz) and [@SAYUTIM](https://github.com/SAYUTIM) in [#5768](https://github.com/PrefectHQ/fastmcp/pull/5768)
+### Fixes 🐞
+* [3.x] Share JWKS refreshes across key lookups by [@zzstoatzz](https://github.com/zzstoatzz) and [@YuvalElbar6](https://github.com/YuvalElbar6) in [#5769](https://github.com/PrefectHQ/fastmcp/pull/5769)
+### Docs 📚
+* docs: credit contributors in v3.4.8 changelog entries by [@jlowin](https://github.com/jlowin) in [#5450](https://github.com/PrefectHQ/fastmcp/pull/5450)
+
+
+## New Contributors
+* @avrlab233 made their first contribution in [#5765](https://github.com/PrefectHQ/fastmcp/pull/5765)
+* @SAYUTIM made their first contribution in [#5768](https://github.com/PrefectHQ/fastmcp/pull/5768)
+* @YuvalElbar6 made their first contribution in [#5769](https://github.com/PrefectHQ/fastmcp/pull/5769)
+
+**Full Changelog**: [v3.4.8...v3.4.9](https://github.com/PrefectHQ/fastmcp/compare/v3.4.8...v3.4.9)
+
+</Update>
+
+<Update label="v3.4.8" description="2026-10-04">
+
+**[v3.4.8: Long Arm of the Patch](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.8)**
+
+This release contains important security and bug fixes. All users are encouraged to upgrade. Thanks to our 2 contributors.
+
+### Security 🔒
+* [3.x] Apply Host/Origin protection settings to the SSE transport by [@jlowin](https://github.com/jlowin) in [#5428](https://github.com/PrefectHQ/fastmcp/pull/5428)
+* [3.x] Exclude Cookie from forwarded HTTP headers by [@jlowin](https://github.com/jlowin) in [#5429](https://github.com/PrefectHQ/fastmcp/pull/5429)
+* [3.x] Pass client CLI arguments literally to Windows .cmd wrappers by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5420](https://github.com/PrefectHQ/fastmcp/pull/5420)
+* [3.x] Use the server's auth provider for component manager routes by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5426](https://github.com/PrefectHQ/fastmcp/pull/5426)
+* [3.x] Bound CIMD cache growth by [@jlowin](https://github.com/jlowin) in [#5430](https://github.com/PrefectHQ/fastmcp/pull/5430)
+* [3.x] Include resource metadata in component manager auth challenges by [@jlowin](https://github.com/jlowin) in [#5435](https://github.com/PrefectHQ/fastmcp/pull/5435)
+* [3.x] Apply transforms, enabled state, and auth to hashed tool lookups by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5416](https://github.com/PrefectHQ/fastmcp/pull/5416)
+* [3.x] Build client schema types with create_model and bounded caches by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5414](https://github.com/PrefectHQ/fastmcp/pull/5414)
+* [3.x] Keep $ref pointers when inlining would produce an oversized schema by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5422](https://github.com/PrefectHQ/fastmcp/pull/5422)
+* [3.x] Resolve injected tools through the server's tool lookup by [@jlowin](https://github.com/jlowin) in [#5432](https://github.com/PrefectHQ/fastmcp/pull/5432)
+* [3.x] Require a startup-URL session for the fastmcp dev apps preview by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5418](https://github.com/PrefectHQ/fastmcp/pull/5418)
+* [3.x] Inline schemas whose pointers pass through alias definitions by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5439](https://github.com/PrefectHQ/fastmcp/pull/5439)
+* [3.x] OpenAPI components send only declared arguments and keep configured headers by [@jlowin](https://github.com/jlowin) and [@strawgate](https://github.com/strawgate) in [#5424](https://github.com/PrefectHQ/fastmcp/pull/5424)
+### Docs 📚
+* docs: add v3.4.8 changelog entries by [@jlowin](https://github.com/jlowin) in [#5445](https://github.com/PrefectHQ/fastmcp/pull/5445)
+
+
+**Full Changelog**: [v3.4.7...v3.4.8](https://github.com/PrefectHQ/fastmcp/compare/v3.4.7...v3.4.8)
+
+</Update>
+
+<Update label="v3.4.7" description="2026-08-10">
+
+**[v3.4.7: Know Your Audience](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.7)**
+
+FastMCP 3.4.7 fixes CIMD `private_key_jwt` authentication on bare-origin OAuth proxy deployments by validating client assertions against the exact token endpoint advertised in OAuth metadata.
+
+### Security 🔒
+* Backport CIMD assertion audience fix to v3 by [@jlowin](https://github.com/jlowin) in [#4799](https://github.com/PrefectHQ/fastmcp/pull/4799)
+
+### Docs 📚
+* Docs: add v3.4.7 changelog entries by [@jlowin](https://github.com/jlowin) in [#4810](https://github.com/PrefectHQ/fastmcp/pull/4810)
+
+**Full Changelog**: [v3.4.6...v3.4.7](https://github.com/PrefectHQ/fastmcp/compare/v3.4.6...v3.4.7)
+
+</Update>
+
+<Update label="v3.4.6" description="2026-08-05">
+
+**[v3.4.6: Trust, but Proxy](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.6)**
+
+FastMCP 3.4.6 backports trusted-proxy support for SSRF-protected OAuth metadata and JWKS fetches. Deployments can now route these requests through a mandated corporate proxy while preserving custom CA certificates; FastMCP refuses the fetch when no proxy is configured instead of risking an unprotected direct request.
+
+### Fixes 🐞
+* Backport #4412 to 3.x: support trusted SSRF proxies by [@jlowin](https://github.com/jlowin) in [#4755](https://github.com/PrefectHQ/fastmcp/pull/4755)
+
+### Docs 📚
+* Docs: add v3.4.6 changelog entries by [@jlowin](https://github.com/jlowin) in [#4761](https://github.com/PrefectHQ/fastmcp/pull/4761)
+
+**Full Changelog**: [v3.4.5...v3.4.6](https://github.com/PrefectHQ/fastmcp/compare/v3.4.5...v3.4.6)
+
+</Update>
+
+<Update label="v3.4.5" description="2026-07-27">
+
+**[v3.4.5: Key Change](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.5)**
+
+FastMCP 3.4.5 collects five fixes for the 3.x line, led by `JWTVerifier` no longer rejecting every token when an authorization server publishes an unrecognized key type such as Ed25519.
+
+### Fixes 🐞
+* Backport #4517 to release/3.x: skip unsupported JWKS keys (#4515) by [@kakiii](https://github.com/kakiii) in [#4631](https://github.com/PrefectHQ/fastmcp/pull/4631)
+* Backport #4469 to release/3.x: fix Azure scope fallback by [@jlowin](https://github.com/jlowin) in [#4662](https://github.com/PrefectHQ/fastmcp/pull/4662)
+* Backport #4523 to release/3.x: serialize deep object query parameters by [@jlowin](https://github.com/jlowin) in [#4664](https://github.com/PrefectHQ/fastmcp/pull/4664)
+* Backport #4564 to release/3.x: make transformed tool required order deterministic by [@jlowin](https://github.com/jlowin) in [#4665](https://github.com/PrefectHQ/fastmcp/pull/4665)
+* Backport #4492 to release/3.x: don't mutate the caller's schema in compress_schema by [@jlowin](https://github.com/jlowin) in [#4663](https://github.com/PrefectHQ/fastmcp/pull/4663)
+
+## New Contributors
+* @kakiii made their first contribution in [#4631](https://github.com/PrefectHQ/fastmcp/pull/4631)
+
+**Full Changelog**: [v3.4.4...v3.4.5](https://github.com/PrefectHQ/fastmcp/compare/v3.4.4...v3.4.5)
+
+</Update>
+
+<Update label="v3.4.4" description="2026-07-08">
+
+**[v3.4.4: Host in Translation](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.4)**
+
+FastMCP 3.4.4 restores HTTP deployment compatibility after the 3.4.3 Host/Origin guard changed default behavior for existing ASGI, serverless, and reverse-proxy deployments. The guard implementation remains available for deployments that opt in with explicit trusted hosts and origins, while 3.x returns to accepting traffic that worked before the patch. This release also adds Hugging Face OAuth provider support, with docs and examples for public and private apps, PKCE, Dynamic Client Registration, and CIMD.
+
+### Enhancements ✨
+* Hugging Face Auth Integration by [@evalstate](https://github.com/evalstate) in [#4385](https://github.com/PrefectHQ/fastmcp/pull/4385)
+### Fixes 🐞
+* Relax host origin guard defaults by [@jlowin](https://github.com/jlowin) in [#4439](https://github.com/PrefectHQ/fastmcp/pull/4439)
+* Restore HTTP host guard compatibility by [@jlowin](https://github.com/jlowin) in [#4472](https://github.com/PrefectHQ/fastmcp/pull/4472)
+
+## New Contributors
+* @evalstate made their first contribution in [#4385](https://github.com/PrefectHQ/fastmcp/pull/4385)
+
+**Full Changelog**: [v3.4.3...v3.4.4](https://github.com/PrefectHQ/fastmcp/compare/v3.4.3...v3.4.4)
+
+</Update>
+
+<Update label="v3.4.3" description="2026-07-05">
+
+**[v3.4.3: The Fast and the Secure-ious](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.3)**
+
+FastMCP 3.4.3 closes out a month of SSRF and OAuth hardening: NAT64, 6to4, Teredo, and ISATAP transition addresses can no longer smuggle private IPv4 targets past the SSRF allow-list, Streamable HTTP now validates Host and Origin before session handling to block DNS rebinding against localhost-bound servers, and OAuth redirect validation rejects unsafe schemes and unregistered DCR redirect URIs. Alongside the security work, this release also fixes proxy session teardown races, discriminator-tag handling in JSON schema conversion, and several smaller reliability issues.
+
+### Enhancements ✨
+* Dedupe discriminator-required helper across schema converters by [@jlowin](https://github.com/jlowin) in [#4362](https://github.com/PrefectHQ/fastmcp/pull/4362)
+* Add real Monty sandbox e2e coverage for CodeMode call_tool by [@AlexlaGuardia](https://github.com/AlexlaGuardia) in [#4274](https://github.com/PrefectHQ/fastmcp/pull/4274)
+* Switch prettier hook to rbubley/mirrors-prettier by [@jlowin](https://github.com/jlowin) in [#4366](https://github.com/PrefectHQ/fastmcp/pull/4366)
+* feat(remote): add --verify flag for TLS certificate verification by [@jlowin](https://github.com/jlowin) in [#4369](https://github.com/PrefectHQ/fastmcp/pull/4369)
+### Security 🔒
+* fix(deps): clear Dependabot security alerts via lockfile bumps by [@jlowin](https://github.com/jlowin) in [#4393](https://github.com/PrefectHQ/fastmcp/pull/4393)
+* Clarify resource path parameter safety by [@jlowin](https://github.com/jlowin) in [#4398](https://github.com/PrefectHQ/fastmcp/pull/4398)
+* Fix dev apps launch escaping by [@jlowin](https://github.com/jlowin) in [#4399](https://github.com/PrefectHQ/fastmcp/pull/4399)
+* Block NAT64 SSRF bypass by [@jlowin](https://github.com/jlowin) in [#4400](https://github.com/PrefectHQ/fastmcp/pull/4400)
+* [codex] Fix event store replay isolation by [@jlowin](https://github.com/jlowin) in [#4402](https://github.com/PrefectHQ/fastmcp/pull/4402)
+* Fix DCR redirect URI validation by [@jlowin](https://github.com/jlowin) in [#4408](https://github.com/PrefectHQ/fastmcp/pull/4408)
+* Protect streamable HTTP from DNS rebinding by [@jlowin](https://github.com/jlowin) in [#4405](https://github.com/PrefectHQ/fastmcp/pull/4405)
+* Block unsafe OAuth redirect schemes by [@jlowin](https://github.com/jlowin) in [#4419](https://github.com/PrefectHQ/fastmcp/pull/4419)
+* Block IPv6 transition SSRF bypasses by [@jlowin](https://github.com/jlowin) in [#4426](https://github.com/PrefectHQ/fastmcp/pull/4426)
+### Fixes 🐞
+* fix: caching middleware TypeError on cache miss due to mismatched call_next parameter by [@gmenziesint](https://github.com/gmenziesint) in [#4301](https://github.com/PrefectHQ/fastmcp/pull/4301)
+* Fix: async rate limiting middleware get_client_id callbacks by [@Chotom](https://github.com/Chotom) in [#4319](https://github.com/PrefectHQ/fastmcp/pull/4319)
+* Recognize all GitHub issue-link forms in require-issue-link workflow by [@jlowin](https://github.com/jlowin) in [#4359](https://github.com/PrefectHQ/fastmcp/pull/4359)
+* fix: preserve required discriminator tags by [@he-yufeng](https://github.com/he-yufeng) in [#4297](https://github.com/PrefectHQ/fastmcp/pull/4297)
+* fix(proxy): shield stateful proxy disconnect during session teardown by [@jlowin](https://github.com/jlowin) in [#4363](https://github.com/PrefectHQ/fastmcp/pull/4363)
+* fix(fs): isolate same-named package imports across providers by [@jlowin](https://github.com/jlowin) in [#4361](https://github.com/PrefectHQ/fastmcp/pull/4361)
+* fix: StatefulProxyClient.clear() no longer causes KeyError on session teardown by [@tcconnally](https://github.com/tcconnally) in [#4328](https://github.com/PrefectHQ/fastmcp/pull/4328)
+* fix: guard recursive refs in json_schema_to_type by [@Epochex](https://github.com/Epochex) in [#4312](https://github.com/PrefectHQ/fastmcp/pull/4312)
+* Forward IdP auth errors to MCP client instead of showing HTML error page by [@bobbyjames839](https://github.com/bobbyjames839) in [#4293](https://github.com/PrefectHQ/fastmcp/pull/4293)
+* fix(resources): round-trip path values with reserved characters in URI templates by [@jlowin](https://github.com/jlowin) in [#4368](https://github.com/PrefectHQ/fastmcp/pull/4368)
+* fix: bracket IPv6 hosts in server startup log URL by [@jlowin](https://github.com/jlowin) in [#4372](https://github.com/PrefectHQ/fastmcp/pull/4372)
+* fix: bound default OIDC discovery timeout and expose it on provider wrappers by [@jlowin](https://github.com/jlowin) in [#4374](https://github.com/PrefectHQ/fastmcp/pull/4374)
+* fix: validate task tool arguments against declared types by [@jlowin](https://github.com/jlowin) in [#4373](https://github.com/PrefectHQ/fastmcp/pull/4373)
+* fix(tools): honor serialize_by_alias in tool result serialization by [@jlowin](https://github.com/jlowin) in [#4391](https://github.com/PrefectHQ/fastmcp/pull/4391)
+* Fix/cimd flow issue by [@twjackysu](https://github.com/twjackysu) in [#4206](https://github.com/PrefectHQ/fastmcp/pull/4206)
+* Reject empty env var keys by [@CodingFeng101](https://github.com/CodingFeng101) in [#4410](https://github.com/PrefectHQ/fastmcp/pull/4410)
+* fix: correct replace_type docstring parameter descriptions by [@hiSandog](https://github.com/hiSandog) in [#4375](https://github.com/PrefectHQ/fastmcp/pull/4375)
+* Fix ty 0.0.55 diagnostics and prefab-ui protocol version drift by [@jlowin](https://github.com/jlowin) in [#4428](https://github.com/PrefectHQ/fastmcp/pull/4428)
+* [codex] Fix OpenAPI resource template requests by [@jlowin](https://github.com/jlowin) in [#4407](https://github.com/PrefectHQ/fastmcp/pull/4407)
+### Docs 📚
+* fix: RST docstrings in fastmcp.types render raw on gofastmcp.com by [@jlowin](https://github.com/jlowin) in [#4367](https://github.com/PrefectHQ/fastmcp/pull/4367)
+* docs: fix 5 broken internal links (auth & providers pages) by [@Michael-WhiteCapData](https://github.com/Michael-WhiteCapData) in [#4344](https://github.com/PrefectHQ/fastmcp/pull/4344)
+* docs: add audit/event-record recipe for tool-call middleware by [@AlexlaGuardia](https://github.com/AlexlaGuardia) in [#4345](https://github.com/PrefectHQ/fastmcp/pull/4345)
+### Dependencies 📦
+* chore(deps): bump actions/checkout from 6 to 7 by [@dependabot](https://github.com/apps/dependabot) in [#4343](https://github.com/PrefectHQ/fastmcp/pull/4343)
+* chore(deps): bump joserfc from 1.6.5 to 1.6.7 in the uv group across 1 directory by [@dependabot](https://github.com/apps/dependabot) in [#4394](https://github.com/PrefectHQ/fastmcp/pull/4394)
+* chore(deps): bump joserfc from 1.6.7 to 1.6.8 in the uv group across 1 directory by [@dependabot](https://github.com/apps/dependabot) in [#4429](https://github.com/PrefectHQ/fastmcp/pull/4429)
+### Other Changes 🦾
+* Raise fastmcp.ValidationError for invalid tool arguments by [@jlowin](https://github.com/jlowin) in [#4392](https://github.com/PrefectHQ/fastmcp/pull/4392)
+* Fix versioned auth middleware checks by [@jlowin](https://github.com/jlowin) in [#4401](https://github.com/PrefectHQ/fastmcp/pull/4401)
+
+## New Contributors
+* @gmenziesint made their first contribution in [#4301](https://github.com/PrefectHQ/fastmcp/pull/4301)
+* @Chotom made their first contribution in [#4319](https://github.com/PrefectHQ/fastmcp/pull/4319)
+* @he-yufeng made their first contribution in [#4297](https://github.com/PrefectHQ/fastmcp/pull/4297)
+* @AlexlaGuardia made their first contribution in [#4274](https://github.com/PrefectHQ/fastmcp/pull/4274)
+* @tcconnally made their first contribution in [#4328](https://github.com/PrefectHQ/fastmcp/pull/4328)
+* @Epochex made their first contribution in [#4312](https://github.com/PrefectHQ/fastmcp/pull/4312)
+* @Michael-WhiteCapData made their first contribution in [#4344](https://github.com/PrefectHQ/fastmcp/pull/4344)
+* @bobbyjames839 made their first contribution in [#4293](https://github.com/PrefectHQ/fastmcp/pull/4293)
+* @twjackysu made their first contribution in [#4206](https://github.com/PrefectHQ/fastmcp/pull/4206)
+* @CodingFeng101 made their first contribution in [#4410](https://github.com/PrefectHQ/fastmcp/pull/4410)
+* @hiSandog made their first contribution in [#4375](https://github.com/PrefectHQ/fastmcp/pull/4375)
+
+**Full Changelog**: [v3.4.2...v3.4.3](https://github.com/PrefectHQ/fastmcp/compare/v3.4.2...v3.4.3)
+
+</Update>
+
+<Update label="v3.4.2" description="2026-06-06">
+
+**[v3.4.2: Heads Up](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.2)**
+
+FastMCP 3.4.2 restores JWT compatibility for providers that include private, non-critical JWS header parameters. Tokens from providers like Clerk can carry header metadata such as `cat` without being rejected before signature and claim validation, while unsupported critical headers are still rejected.
+
+### Fixes 🐞
+* Allow private JWT headers by [@jlowin](https://github.com/jlowin) in [#4290](https://github.com/PrefectHQ/fastmcp/pull/4290)
+### Docs 📚
+* Docs: add v3.4.1 changelog entries by [@jlowin](https://github.com/jlowin) in [#4289](https://github.com/PrefectHQ/fastmcp/pull/4289)
+
+**Full Changelog**: [v3.4.1...v3.4.2](https://github.com/PrefectHQ/fastmcp/compare/v3.4.1...v3.4.2)
+
+</Update>
+
 <Update label="v3.4.1" description="2026-06-05">
 
 **[v3.4.1: Floor It](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.1)**

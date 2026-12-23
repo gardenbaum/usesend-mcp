@@ -1,7 +1,8 @@
 _default:
     @just --list
 
-# Refresh the vendored FastMCP docs (sparse: only the /docs tree) to the latest upstream.
+# Refresh the vendored FastMCP docs (sparse: only the /docs tree) of the FastMCP version
+# locked in uv.lock (upstream main already documents FastMCP 4, which this project does not use).
 # The result is committed to the repo so every dev gets it on clone — this recipe is only
 # for updating. Only the docs/ subtree is copied (FastMCP's repo-root files, incl. its own
 # CLAUDE.md/AGENTS.md, are never vendored). A conservative prune then drops legacy v2 docs
@@ -11,7 +12,8 @@ docs-sync:
     set -euo pipefail
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
-    git clone --depth 1 --filter=blob:none --sparse https://github.com/PrefectHQ/fastmcp "$tmp"
+    version="$(uv export --frozen --no-hashes --no-emit-project | sed -n 's/^fastmcp==//p')"
+    git clone --depth 1 --branch "v$version" --filter=blob:none --sparse https://github.com/PrefectHQ/fastmcp "$tmp"
     git -C "$tmp" sparse-checkout set docs
     rm -rf docs/vendor/fastmcp
     mkdir -p docs/vendor/fastmcp
@@ -102,8 +104,8 @@ test:
 cov:
     uv run pytest --cov --cov-branch --cov-report=xml --cov-report=term-missing
 
-# Enforce 100% coverage on changed lines vs a base ref (default: local main).
-cov-diff base="main": cov
+# Enforce 100% coverage on changed lines vs a base ref (default: origin/dev).
+cov-diff base="origin/dev": cov
     uv run diff-cover coverage.xml --compare-branch={{base}} --fail-under=100
 
 # Full local gate — the offline code gate. Mirrors CI except the network-bound

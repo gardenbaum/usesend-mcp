@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Raised the minimum versions of `fastmcp` (3.4.10) and `mcp` (1.30, below 2).
+
+### Fixed
+
+- The server now reports its own version to MCP clients instead of the FastMCP version.
+
+### Security
+
+- Updated all locked dependencies, which the container image installs. This closes the known
+  advisories in, among others, `fastmcp`, `mcp`, `authlib`, `pyjwt`, `anyio` and `cryptography`.
+
 ## [0.1.0] - 2026-07-03
 
 ### Added
