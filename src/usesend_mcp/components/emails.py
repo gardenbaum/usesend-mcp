@@ -6,6 +6,7 @@ from fastmcp import Context
 from fastmcp.server.providers import LocalProvider
 from mcp.types import ToolAnnotations
 
+from usesend_mcp.components._common import get_client
 from usesend_mcp.errors import ValidationFailedError, map_domain_errors
 from usesend_mcp.formatting import ResponseFormat, format_response
 from usesend_mcp.models.emails import Attachment, BatchEmailItem
@@ -13,10 +14,6 @@ from usesend_mcp.models.emails import Attachment, BatchEmailItem
 provider = LocalProvider()
 
 _MAX_BATCH_EMAILS = 100  # useSend openapi.json: batch maxItems
-
-
-def _client(ctx: Context) -> Any:
-    return ctx.lifespan_context["usesend"]
 
 
 def _email_body(item: BatchEmailItem, default_from: str | None) -> dict[str, Any]:
@@ -87,7 +84,7 @@ async def usesend_send_email(
         scheduled_at=scheduled_at,
         in_reply_to_id=in_reply_to_id,
     )
-    data = await _client(ctx).request("POST", "/v1/emails", json=_email_body(item, default_from))
+    data = await get_client(ctx).request("POST", "/v1/emails", json=_email_body(item, default_from))
     return format_response(data, response_format)
 
 
@@ -103,7 +100,7 @@ async def usesend_batch_send_emails(
         raise ValidationFailedError(f"Maximal {_MAX_BATCH_EMAILS} E-Mails pro Batch.")
     default_from = ctx.lifespan_context.get("default_from")
     payload = [_email_body(item, default_from) for item in emails]
-    data = await _client(ctx).request("POST", "/v1/emails/batch", json=payload)
+    data = await get_client(ctx).request("POST", "/v1/emails/batch", json=payload)
     return format_response(data, response_format)
 
 
@@ -130,7 +127,7 @@ async def usesend_list_emails(
         params["endDate"] = end_date
     if domain_id is not None:
         params["domainId"] = domain_id
-    data = await _client(ctx).request("GET", "/v1/emails", params=params)
+    data = await get_client(ctx).request("GET", "/v1/emails", params=params)
     return format_response(data, response_format)
 
 
@@ -144,7 +141,7 @@ async def usesend_get_email(
     ctx: Context, email_id: str, response_format: ResponseFormat = "markdown"
 ) -> str:
     """Get details for a specific email."""
-    data = await _client(ctx).request("GET", f"/v1/emails/{email_id}")
+    data = await get_client(ctx).request("GET", f"/v1/emails/{email_id}")
     return format_response(data, response_format)
 
 
@@ -158,7 +155,7 @@ async def usesend_cancel_email(
     ctx: Context, email_id: str, response_format: ResponseFormat = "markdown"
 ) -> str:
     """Cancel a scheduled email."""
-    data = await _client(ctx).request("POST", f"/v1/emails/{email_id}/cancel")
+    data = await get_client(ctx).request("POST", f"/v1/emails/{email_id}/cancel")
     return format_response(data, response_format)
 
 
@@ -168,7 +165,7 @@ async def usesend_update_email_schedule(
     ctx: Context, email_id: str, scheduled_at: str, response_format: ResponseFormat = "markdown"
 ) -> str:
     """Reschedule a scheduled email."""
-    data = await _client(ctx).request(
+    data = await get_client(ctx).request(
         "PATCH", f"/v1/emails/{email_id}", json={"scheduledAt": scheduled_at}
     )
     return format_response(data, response_format)

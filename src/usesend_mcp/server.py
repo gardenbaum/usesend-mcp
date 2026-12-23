@@ -7,6 +7,7 @@ from fastmcp import FastMCP
 from fastmcp.server.lifespan import Lifespan
 from fastmcp.server.server import LifespanCallable
 
+from usesend_mcp import __version__
 from usesend_mcp.client.usesend_client import UsesendClient
 from usesend_mcp.components import (
     analytics,
@@ -45,6 +46,7 @@ def create_server(settings: Settings | None = None, lifespan: LifespanArg = None
     configure_logging(settings.log_level)
     return FastMCP(
         name=settings.server_name,
+        version=__version__,
         instructions=INSTRUCTIONS,
         providers=[
             emails.provider,

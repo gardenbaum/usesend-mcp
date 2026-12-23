@@ -7,6 +7,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Zurich"
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     labels: ["dependencies", "python"]
     commit-message:
@@ -20,6 +25,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Zurich"
+    cooldown:
+      default-days: 3
     labels: ["dependencies", "ci"]
     commit-message:
       prefix: "ci"
@@ -32,6 +42,15 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Zurich"
+    cooldown:
+      default-days: 3
     labels: ["dependencies", "docker"]
+    # The image stays on the Python version CI tests against (see .python-version).
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     commit-message:
       prefix: "build"

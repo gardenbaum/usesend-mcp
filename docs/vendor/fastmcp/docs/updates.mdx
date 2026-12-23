@@ -5,6 +5,140 @@ icon: "sparkles"
 tag: NEW
 ---
 
+<Update label="FastMCP 3.4.16" description="December 15, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.16: Sweet Sixteen"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.16"
+cta="Read the release notes"
+>
+This release ships security fixes. **OpenAPI tools now reject path parameter values that contain slashes**, as they already rejected dot segments; APIs that need slashes in path values, such as GitLab project paths, pass `allow_path_slashes=True` to `from_openapi`, `from_fastapi` or `OpenAPIProvider`. The `fastmcp dev apps` host keeps the app frame on the app's page. Thanks to our 3 contributors, including 2 first-time contributors.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.12" description="December 2, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.12: Old Faithful"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.12"
+cta="Read the release notes"
+>
+This release backports three fixes to the 3.x line. Tool names and descriptions are now quoted safely in generated SKILL.md files, provider `required_scopes` are kept when you pass a custom token verifier, and `OAuth` clients with a pre-registered `client_id` can pass `issuer` so their credentials are only sent to that authorization server; set `issuer` to get this protection, since upgrading alone does not turn it on. All 3.x users are encouraged to upgrade. Thanks to our 1 contributor, with no first-time contributors in this release.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.11" description="October 20, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.11: Trust Issues"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.11"
+cta="Read the release notes"
+>
+This release requires certifi 2026.10.19 or later for FastMCP's HTTP stack and certifi-backed integrations following the eMudhra CA compromise. Follow the [security notice](https://github.com/PrefectHQ/fastmcp/blob/main/SECURITY.md#certificate-authority-incident-october-2026) to update custom, system, and installer trust stores too; upgrading FastMCP alone is insufficient. Thanks to our 1 contributor, with no first-time contributors in this release.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.10" description="October 20, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.10: Back in Check"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.10"
+cta="Read the release notes"
+>
+This release backports component authorization checks after transforms and prevents denied concrete resources from being served by matching templates. All 3.x users are encouraged to upgrade. Thanks to our 2 contributors, including 1 first-time contributor.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.9" description="October 16, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.9: Contain Yourself"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.9"
+cta="Read the release notes"
+>
+This release backports security fixes from 4.1: OpenAPI path parameters reject `.` and `..` segments, a skill's `SKILL.md` must stay inside its skill folder, regex tool search is bounded in time and pattern length, and JWT verifiers share JWKS refreshes instead of fetching on every unknown key ID. All 3.x users are encouraged to upgrade. Thanks to our 6 contributors, including 3 first-time contributors.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.8" description="October 4, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.8: Long Arm of the Patch"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.8"
+cta="Read the release notes"
+>
+This release contains important security and bug fixes. All users are encouraged to upgrade. Thanks to our 2 contributors.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.7" description="August 10, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.7: Know Your Audience"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.7"
+cta="Read the release notes"
+>
+FastMCP 3.4.7 restores CIMD `private_key_jwt` authentication for bare-origin OAuth proxy deployments by validating client assertions against the exact token endpoint advertised to clients.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.6" description="August 5, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.6: Trust, but Proxy"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.6"
+cta="Read the release notes"
+>
+FastMCP 3.4.6 adds trusted-proxy support for SSRF-protected OAuth metadata and JWKS fetches on the 3.x line. Deployments can route these requests through a mandated corporate proxy while preserving custom CA certificates, and FastMCP refuses the fetch when no proxy is configured instead of risking an unprotected direct request.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.5" description="July 27, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.5: Key Change"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.5"
+cta="Read the release notes"
+>
+A maintenance release for the 3.x line. A single unrecognized JWKS key — Ed25519, which Rauthy and Ory Hydra publish by default — no longer poisons the entire key cache, alongside fixes for Azure scope fallback, OpenAPI `deepObject` query serialization, schema compression, and transformed tool `required` ordering.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.4" description="July 8, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.4: Host in Translation"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.4"
+cta="Read the release notes"
+>
+A compatibility patch for HTTP deployments affected by the 3.4.3 Host/Origin guard defaults. FastMCP 3.x now keeps strict Host and Origin validation available for explicit opt-in deployments without rejecting existing ASGI, serverless, and reverse-proxy traffic by default.
+
+🌐 **HTTP compatibility restored** — existing hosted deployments keep accepting their public Host headers unless strict host/origin protection is configured.
+
+🔐 **Guard remains available** — deployments that know their public host and browser origins can still enable strict validation with `host_origin_protection=True`, `allowed_hosts`, and `allowed_origins`.
+
+🤗 **Hugging Face auth** — new OAuth provider support covers public and private Hugging Face apps, with docs and examples for PKCE, Dynamic Client Registration, and CIMD.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.3" description="July 5, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.3: The Fast and the Secure-ious"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.3"
+cta="Read the release notes"
+>
+A month of SSRF and OAuth hardening lands in one patch. NAT64, 6to4, Teredo, and ISATAP transition addresses can no longer smuggle private IPv4 targets past the SSRF allow-list, Streamable HTTP validates Host and Origin before session handling to block DNS rebinding, and OAuth redirect validation rejects unsafe schemes and unregistered DCR redirect URIs.
+
+🛡️ **SSRF allow-list hardening** — every IPv6 transition form (NAT64, 6to4, Teredo, ISATAP) now unwraps to its embedded IPv4 target and gets checked against the same policy.
+
+🌐 **DNS rebinding protection** — Streamable HTTP validates `Host` and browser `Origin` before session handling, closing a path to localhost-bound unauthenticated servers.
+
+🔐 **Stricter OAuth redirects** — unsafe redirect schemes are rejected before registration, and DCR clients are bound to the redirect URIs they registered.
+
+🧵 **Reliability fixes** — proxy session teardown races, discriminator-tag handling in JSON schema conversion, and several smaller fixes across middleware and resource templates.
+</Card>
+</Update>
+
+<Update label="FastMCP 3.4.2" description="June 6, 2026" tags={["Releases"]}>
+<Card
+title="FastMCP v3.4.2: Heads Up"
+href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.2"
+cta="Read the release notes"
+>
+A compatibility patch. `JWTVerifier` now accepts JWTs carrying private, non-critical JWS header parameters (like Clerk's `cat`) instead of rejecting them before signature and claim validation, while unsupported critical headers are still rejected.
+</Card>
+</Update>
+
 <Update label="FastMCP 3.4.1" description="June 5, 2026" tags={["Releases"]}>
 <Card
 title="FastMCP v3.4.1: Floor It"
@@ -697,4 +831,3 @@ Because life's too short for boilerplate.
 This is where it all started. FastMCP’s launch post introduced a clean, Pythonic way to build MCP servers without the protocol overhead. Just write functions; FastMCP handles the rest. What began as a weekend project quickly became the foundation of a growing ecosystem.
 </Card>
 </Update>
-
