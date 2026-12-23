@@ -88,6 +88,14 @@ makes such a decision, add an ADR using [`0000-template.md`](docs/adr/0000-templ
 
 Maintainers merge via squash to keep a linear, readable history.
 
+## Releases
+
+1. On `dev`, raise `version` in `pyproject.toml`, run `uv lock`, and date the changelog entry.
+2. Merge `dev` into `main` through a pull request.
+
+The release workflow then publishes to PyPI, Docker Hub and GHCR, and creates the tag and the
+GitHub Release. A merge without a new version publishes nothing.
+
 ## License
 
 By contributing, you agree that your contributions will be licensed under the
