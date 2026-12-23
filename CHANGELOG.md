@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
 ### Changed
 
 - Raised the minimum versions of `fastmcp` (3.4.10) and `mcp` (1.30, below 2).
@@ -36,5 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Distribution via PyPI (`uvx usesend-mcp`) and a container image.
 - German, client-safe error messages mapped from useSend API failures.
 
-[Unreleased]: https://github.com/gardenbaum/usesend-mcp/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/gardenbaum/usesend-mcp/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/gardenbaum/usesend-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/gardenbaum/usesend-mcp/releases/tag/v0.1.0
