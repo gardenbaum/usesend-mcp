@@ -1,16 +1,44 @@
 name: Release
 
+# A push to main releases the version in pyproject.toml, unless its tag exists already.
+# The last job creates the tag together with the GitHub Release.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  version:
+    name: Check for a new version
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+      release: ${{ steps.check.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Compare the project version with the existing tags
+        id: check
+        run: |
+          version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          tag="v$version"
+          # Fails the job when the remote cannot be read, instead of assuming a new version.
+          existing="$(git ls-remote --tags origin "refs/tags/$tag")"
+          if [ -n "$existing" ]; then release=false; else release=true; fi
+          echo "$tag: release=$release"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
   # Publish the wheel + sdist to PyPI via Trusted Publishing (OIDC, no stored token).
   pypi:
     name: Publish to PyPI
+    needs: version
+    if: needs.version.outputs.release == 'true'
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -28,6 +56,8 @@ jobs:
   # Build a multi-arch image and push it to both Docker Hub and GHCR.
   docker:
     name: Build & push image
+    needs: version
+    if: needs.version.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -62,9 +92,9 @@ jobs:
             docker.io/gardenbaum/usesend-mcp
             ghcr.io/gardenbaum/usesend-mcp
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=raw,value=latest,enable=${{ !contains(github.ref_name, '-') }}
+            type=semver,pattern={{version}},value=${{ needs.version.outputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.version.outputs.tag }}
+            type=raw,value=latest,enable=${{ !contains(needs.version.outputs.tag, '-') }}
 
       - name: Build & push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
@@ -81,7 +111,7 @@ jobs:
   github-release:
     name: GitHub Release
     runs-on: ubuntu-latest
-    needs: [pypi, docker]
+    needs: [version, pypi, docker]
     permissions:
       contents: write
     steps:
@@ -91,5 +121,7 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
+          tag_name: ${{ needs.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: ${{ contains(needs.version.outputs.tag, '-') }}

@@ -164,7 +164,7 @@ uv sync --dev      # install runtime + dev dependencies
 just check         # lint, format, types, import contracts, tests @ 100% diff coverage
 ```
 
-Work happens on `dev`; `main` is the release branch (push a `v*` tag to publish). Architectural
+Work happens on `dev`; `main` is the release branch (merging a new version there publishes it). Architectural
 decisions are recorded as ADRs in [`docs/adr/`](docs/adr/). Logs go to `stderr` — `stdout` is
 reserved for the MCP protocol.
 
