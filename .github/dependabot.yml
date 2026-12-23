@@ -48,5 +48,9 @@ updates:
     cooldown:
       default-days: 3
     labels: ["dependencies", "docker"]
+    # The image stays on the Python version CI tests against (see .python-version).
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     commit-message:
       prefix: "build"
